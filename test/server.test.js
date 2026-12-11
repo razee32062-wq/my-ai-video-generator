@@ -31,28 +31,12 @@ test("allows only POST for video generation", async () => {
   assert.equal(response.headers.get("allow"), "POST");
 });
 
-test("rejects malformed or oversized generation requests", async () => {
-  const malformed = await fetch(`${origin}/api/generate`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: "{",
-  });
-  assert.equal(malformed.status, 400);
-
-  const oversized = await fetch(`${origin}/api/generate`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ prompt: "x".repeat(9000), style: "Realistic" }),
-  });
-  assert.equal(oversized.status, 413);
-});
-
-test("does not accept generation requests without server credentials", async () => {
+test("generation endpoint stays disabled without contacting a provider", async () => {
   const response = await fetch(`${origin}/api/generate`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ prompt: "A sunrise", style: "Realistic" }),
   });
   assert.equal(response.status, 503);
-  assert.match((await response.json()).error, /not configured/);
+  assert.match((await response.json()).error, /disabled/);
 });

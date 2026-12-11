@@ -2,8 +2,6 @@ const promptInput = document.querySelector("#prompt");
 const promptCount = document.querySelector("#prompt-count");
 const generatorForm = document.querySelector("#generator-form");
 const formMessage = document.querySelector("#form-message");
-const generateButton = generatorForm.querySelector('button[type="submit"]');
-const generateLabel = document.querySelector("#generate-label");
 const videoFileInput = document.querySelector("#video-file");
 const videoPreview = document.querySelector("#video-preview");
 const emptyPreview = document.querySelector("#empty-preview");
@@ -16,44 +14,9 @@ promptInput.addEventListener("input", () => {
   promptCount.textContent = `${promptInput.value.length} / ${promptInput.maxLength}`;
 });
 
-generatorForm.addEventListener("submit", async (event) => {
+generatorForm.addEventListener("submit", (event) => {
   event.preventDefault();
-
-  const prompt = promptInput.value.trim();
-  if (!prompt) {
-    setMessage("Add a prompt first.", "error");
-    promptInput.focus();
-    return;
-  }
-
-  generateButton.disabled = true;
-  generateLabel.textContent = "Generating video...";
-  setMessage("This may take a few minutes. Keep this page open.", "info");
-
-  try {
-    const response = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        prompt,
-        style: new FormData(generatorForm).get("style"),
-      }),
-    });
-
-    if (!response.ok) {
-      const result = await response.json();
-      throw new Error(result.error || "Video generation failed. Please try again.");
-    }
-
-    const videoBlob = await response.blob();
-    showVideo(videoBlob, "generated-video.mp4");
-    setMessage("Your video is ready.", "success");
-  } catch (error) {
-    setMessage(error.message || "Could not reach the video server. Please try again.", "error");
-  } finally {
-    generateButton.disabled = false;
-    generateLabel.textContent = "Generate video";
-  }
+  setMessage("Video generation is disabled because this model requires a paid provider.", "error");
 });
 
 videoFileInput.addEventListener("change", () => {
