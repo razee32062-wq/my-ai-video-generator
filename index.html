@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090b14">
+    <meta name="description" content="A simple, mobile-friendly AI video generator interface prototype.">
+    <title>My AI Video Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="My AI Video Generator home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M8 5.75a1 1 0 0 1 1.5-.86l9.1 5.25a1 1 0 0 1 0 1.72l-9.1 5.25A1 1 0 0 1 8 16.25V5.75Z" fill="currentColor"/>
+              <path d="M4.5 8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".55"/>
+            </svg>
+          </span>
+          <span>My AI <span class="brand-light">Video Generator</span></span>
+        </a>
+        <span class="prototype-tag"><span></span> FRONTEND PREVIEW</span>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow">YOUR NEXT IDEA, IN MOTION</p>
+          <h1 id="page-title">Make something <span>moving.</span></h1>
+          <p class="intro-copy">Describe the video you imagine, choose a look, and shape your next big idea.</p>
+        </section>
+
+        <section class="studio" aria-label="Video creation workspace">
+          <div class="creation-panel">
+            <div class="section-heading">
+              <div>
+                <p class="step-label">01 <span>—</span> CREATE</p>
+                <h2>Tell your story</h2>
+              </div>
+              <span class="sparkle" aria-hidden="true">✦</span>
+            </div>
+
+            <form id="generator-form">
+              <label class="field-label" for="prompt">Your prompt</label>
+              <textarea id="prompt" name="prompt" maxlength="500" placeholder="A tiny astronaut exploring a field of glowing flowers on a distant planet..." aria-describedby="prompt-help prompt-count"></textarea>
+              <div class="prompt-meta">
+                <span id="prompt-help">Be descriptive — set the scene.</span>
+                <span id="prompt-count">0 / 500</span>
+              </div>
+
+              <fieldset class="style-field">
+                <legend class="field-label">Visual style</legend>
+                <div class="style-options">
+                  <label class="style-option">
+                    <input type="radio" name="style" value="Realistic" checked>
+                    <span class="style-card"><span class="style-icon" aria-hidden="true">◉</span>Realistic</span>
+                  </label>
+                  <label class="style-option">
+                    <input type="radio" name="style" value="Cinematic">
+                    <span class="style-card"><span class="style-icon" aria-hidden="true">▰</span>Cinematic</span>
+                  </label>
+                  <label class="style-option">
+                    <input type="radio" name="style" value="Cartoon">
+                    <span class="style-card"><span class="style-icon" aria-hidden="true">✿</span>Cartoon</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="duration-field">
+                <label class="field-label" for="duration">Video duration</label>
+                <div class="select-wrap">
+                  <select id="duration" name="duration">
+                    <option value="5">5 seconds</option>
+                    <option value="10" selected>10 seconds</option>
+                    <option value="15">15 seconds</option>
+                    <option value="30">30 seconds</option>
+                  </select>
+                  <span aria-hidden="true">⌄</span>
+                </div>
+              </div>
+
+              <button class="generate-button" type="submit">
+                <span aria-hidden="true">✦</span>
+                Generate video
+                <span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+              <p class="form-note">Your idea stays in this browser. No account or API required.</p>
+              <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="preview-panel">
+            <div class="section-heading preview-heading">
+              <div>
+                <p class="step-label">02 <span>—</span> PREVIEW</p>
+                <h2>Your canvas</h2>
+              </div>
+              <span class="preview-status"><span></span> READY</span>
+            </div>
+
+            <div class="video-frame" id="video-frame">
+              <video id="video-preview" controls playsinline hidden aria-label="Your selected video preview"></video>
+              <div class="empty-preview" id="empty-preview">
+                <div class="preview-art" aria-hidden="true">
+                  <span class="art-orbit orbit-one"></span>
+                  <span class="art-orbit orbit-two"></span>
+                  <span class="art-star star-one">✦</span>
+                  <span class="art-star star-two">✧</span>
+                  <span class="art-play">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M9 6.8a.8.8 0 0 1 1.2-.69l7.5 4.33a.8.8 0 0 1 0 1.38l-7.5 4.33a.8.8 0 0 1-1.2-.69V6.8Z" fill="currentColor"/></svg>
+                  </span>
+                </div>
+                <h3>Your next video starts here</h3>
+                <p>Write a prompt to get started, or preview a video from your device.</p>
+                <label class="upload-button" for="video-file">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Choose a video
+                </label>
+                <input id="video-file" type="file" accept="video/*" hidden>
+              </div>
+            </div>
+
+            <div class="preview-footer">
+              <p id="video-name">No video selected</p>
+              <a class="download-button" id="download-button" hidden download>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Download video
+              </a>
+            </div>
+            <p class="preview-disclaimer">Video generation is not connected yet. This preview plays videos you choose from your device.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>MY AI VIDEO GENERATOR</span>
+        <span>A creative starting point <span class="footer-dot">✦</span></span>
+      </footer>
+    </div>
+  </body>
+</html>
