@@ -8,7 +8,7 @@ Hugging Face's official [Text-to-Video API mapping](https://huggingface.co/docs/
 
 Hugging Face's [Inference Providers pricing page](https://huggingface.co/docs/inference-providers/pricing) states that Free accounts have **no included monthly inference credits**. The free usage limit is therefore **$0 in credits and 0 hosted video generations**. Paid plans/credits are not enabled here. The exact per-video rate for this provider is not published in the Hugging Face docs; it is not checked here because this project must not access the provider or make paid requests.
 
-The Generate Video button is disabled, and `POST /api/generate` returns HTTP 503 with an explanation without making an inference request. No live inference request has been made. An HF token is not needed while generation is disabled. If generation is ever re-enabled, store `HF_TOKEN` only in server environment settings or a private server-side `.env`; never put it in browser JavaScript or HTML.
+The Generate Video button and preview UI remain visible. Submitting the form only displays a no-cost limitation message; the browser sends no request. `POST /api/generate` returns HTTP 503 without making an inference request. No live inference request has been made. An HF token is not needed while generation is disabled. If generation is ever re-enabled, store `HF_TOKEN` only in server environment settings or a private server-side `.env`; never put it in browser JavaScript or HTML.
 
 ## Run it on your Android phone with GitHub Codespaces
 

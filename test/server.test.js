@@ -22,7 +22,16 @@ after(async () => {
 test("serves the frontend from the same origin", async () => {
   const response = await fetch(origin);
   assert.equal(response.status, 200);
-  assert.match(await response.text(), /My AI Video Generator/);
+  const page = await response.text();
+  assert.match(page, /My AI Video Generator/);
+  assert.match(page, /id="prompt"/);
+  assert.match(page, /Generate video/);
+  assert.match(page, /id="video-preview"/);
+  assert.doesNotMatch(page, /<button[^>]*disabled/);
+
+  const scriptResponse = await fetch(`${origin}/script.js`);
+  assert.equal(scriptResponse.status, 200);
+  assert.doesNotMatch(await scriptResponse.text(), /fetch\s*\(/);
 });
 
 test("allows only POST for video generation", async () => {

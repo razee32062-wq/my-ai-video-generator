@@ -16,7 +16,7 @@ promptInput.addEventListener("input", () => {
 
 generatorForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  setMessage("Video generation is disabled because this model requires a paid provider.", "error");
+  setMessage("No free video API is available. Generation is disabled; no request was sent.", "error");
 });
 
 videoFileInput.addEventListener("change", () => {

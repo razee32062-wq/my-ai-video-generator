@@ -71,16 +71,24 @@
               </fieldset>
 
               <div class="duration-field">
-                <p class="field-label">Clip length</p>
-                <p class="model-default">Unavailable</p>
+                <label class="field-label" for="duration">Video duration</label>
+                <div class="select-wrap">
+                  <select id="duration" name="duration">
+                    <option value="5">5 seconds</option>
+                    <option value="10" selected>10 seconds</option>
+                    <option value="15">15 seconds</option>
+                    <option value="30">30 seconds</option>
+                  </select>
+                  <span aria-hidden="true">⌄</span>
+                </div>
               </div>
 
-              <button class="generate-button" type="submit" disabled>
+              <button class="generate-button" type="submit">
                 <span aria-hidden="true">✦</span>
-                <span>Generation unavailable</span>
+                Generate video
                 <span class="button-arrow" aria-hidden="true">→</span>
               </button>
-              <p class="form-note">This model is only listed with a paid provider. Generation is disabled to prevent charges.</p>
+              <p class="form-note">Free video inference is unavailable. Pressing Generate video will not send an API request.</p>
               <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -107,7 +115,7 @@
                   </span>
                 </div>
                 <h3>Your next video starts here</h3>
-                <p>Video generation is disabled. You can still preview a video from your device.</p>
+                <p>Write a prompt to get started, or preview a video from your device.</p>
                 <label class="upload-button" for="video-file">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   Choose a video
@@ -123,7 +131,7 @@
                 Download video
               </a>
             </div>
-            <p class="preview-disclaimer">Hugging Face Free accounts have no included inference credits. Upload a video to preview it here.</p>
+            <p class="preview-disclaimer">AI generation is disabled to prevent paid requests. This preview also plays videos you choose from your device.</p>
           </div>
         </section>
       </main>
