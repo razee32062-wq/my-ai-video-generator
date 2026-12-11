@@ -16,16 +16,7 @@ promptInput.addEventListener("input", () => {
 
 generatorForm.addEventListener("submit", (event) => {
   event.preventDefault();
-
-  if (!promptInput.value.trim()) {
-    formMessage.textContent = "Add a prompt first. Video generation is not connected in this preview.";
-    promptInput.focus();
-    return;
-  }
-
-  const selectedStyle = new FormData(generatorForm).get("style");
-  const duration = document.querySelector("#duration").value;
-  formMessage.textContent = `Your ${selectedStyle.toLowerCase()} idea (${duration} seconds) is ready to go. This frontend demo does not generate video files yet.`;
+  setMessage("Video generation is disabled because this model requires a paid provider.", "error");
 });
 
 videoFileInput.addEventListener("change", () => {
@@ -33,20 +24,29 @@ videoFileInput.addEventListener("change", () => {
   if (!file) return;
 
   if (!file.type.startsWith("video/")) {
-    formMessage.textContent = "Please choose a video file to preview.";
+    setMessage("Please choose a video file to preview.", "error");
     videoFileInput.value = "";
     return;
   }
 
+  showVideo(file, file.name);
+  setMessage("", "");
+});
+
+function showVideo(file, filename) {
   if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl);
   currentVideoUrl = URL.createObjectURL(file);
 
   videoPreview.src = currentVideoUrl;
   videoPreview.hidden = false;
   emptyPreview.hidden = true;
-  videoName.textContent = file.name;
+  videoName.textContent = filename;
   downloadButton.href = currentVideoUrl;
-  downloadButton.download = file.name;
+  downloadButton.download = filename;
   downloadButton.hidden = false;
-  formMessage.textContent = "";
-});
+}
+
+function setMessage(message, state) {
+  formMessage.textContent = message;
+  formMessage.dataset.state = state;
+}
