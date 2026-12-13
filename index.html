@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#090b14">
-    <meta name="description" content="A simple, mobile-friendly AI video generator interface prototype.">
+    <meta name="description" content="A mobile-friendly AI video generator with owner-controlled Agnes AI testing.">
     <title>My AI Video Generator</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@
           </span>
           <span>My AI <span class="brand-light">Video Generator</span></span>
         </a>
-        <span class="prototype-tag"><span></span> FRONTEND PREVIEW</span>
+        <span class="prototype-tag"><span></span> AI VIDEO STUDIO</span>
       </header>
 
       <main>
@@ -74,13 +74,16 @@
                 <label class="field-label" for="duration">Video duration</label>
                 <div class="select-wrap">
                   <select id="duration" name="duration">
-                    <option value="5">5 seconds</option>
-                    <option value="10" selected>10 seconds</option>
-                    <option value="15">15 seconds</option>
-                    <option value="30">30 seconds</option>
+                    <option value="5" selected>About 5 seconds (121 frames @ 24 fps)</option>
                   </select>
                   <span aria-hidden="true">⌄</span>
                 </div>
+              </div>
+
+              <div class="owner-token-field">
+                <label class="field-label" for="agnes-owner-token">Owner testing token</label>
+                <input id="agnes-owner-token" type="password" autocomplete="off" maxlength="256"
+                  placeholder="Enter your server owner token">
               </div>
 
               <button class="generate-button" type="submit">
@@ -88,7 +91,7 @@
                 Generate video
                 <span class="button-arrow" aria-hidden="true">→</span>
               </button>
-              <p class="form-note">Your idea stays in this browser. No account or API required.</p>
+              <p class="form-note">Owner/testing mode only. The button never exposes an Agnes API key.</p>
               <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -131,7 +134,7 @@
                 Download video
               </a>
             </div>
-            <p class="preview-disclaimer">Video generation is not connected yet. This preview plays videos you choose from your device.</p>
+            <p class="preview-disclaimer">Public visitor generation is disabled. This preview also plays videos you choose from your device.</p>
           </div>
         </section>
       </main>
