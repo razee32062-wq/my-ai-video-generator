@@ -14,10 +14,62 @@ promptInput.addEventListener("input", () => {
   promptCount.textContent = `${promptInput.value.length} / ${promptInput.maxLength}`;
 });
 
-generatorForm.addEventListener("submit", (event) => {
+generatorForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  setMessage("No free video API is available. Generation is disabled; no request was sent.", "error");
+  const prompt = promptInput.value.trim();
+  if (!prompt) {
+    setMessage("Add a prompt first.", "error");
+    promptInput.focus();
+    return;
+  }
+
+  try {
+    setMessage("Checking owner/testing generation mode...", "info");
+    const response = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        prompt,
+        style: new FormData(generatorForm).get("style"),
+      }),
+    });
+    const payload = await response.json();
+    if (!response.ok) {
+      throw new Error(payload.error || "Generation could not start.");
+    }
+
+    const videoId = payload.video_id;
+    setMessage("Video task created. Waiting for Agnes...", "info");
+    await pollVideo(videoId);
+  } catch (error) {
+    setMessage(error.message || "Could not start video generation.", "error");
+  }
 });
+
+async function pollVideo(videoId) {
+  for (let attempt = 0; attempt < 40; attempt += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    const response = await fetch(`/api/videos/${encodeURIComponent(videoId)}`);
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error || "Could not check video status.");
+
+    if (payload.status === "completed") {
+      if (!payload.video_url) {
+        throw new Error("Agnes completed the task but did not return a video URL.");
+      }
+      const videoResponse = await fetch(payload.video_url);
+      if (!videoResponse.ok) throw new Error("Could not download the generated video.");
+      showVideo(await videoResponse.blob(), "agnes-generated-video.mp4");
+      setMessage("Your video is ready.", "success");
+      return;
+    }
+    if (payload.status === "failed") {
+      throw new Error("Agnes failed to generate the video.");
+    }
+    setMessage("Generating video... " + (payload.progress == null ? "" : `${payload.progress}%`), "info");
+  }
+  throw new Error("Timed out while waiting for Agnes.");
+}
 
 videoFileInput.addEventListener("change", () => {
   const file = videoFileInput.files[0];

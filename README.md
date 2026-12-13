@@ -1,14 +1,31 @@
 # My AI Video Generator
 
-A mobile-friendly prompt-to-video website. The Node.js server serves the frontend and a disabled `POST /api/generate` endpoint from the same origin. The upload/preview feature remains available.
+A mobile-friendly prompt-to-video website using the Agnes AI `agnes-video-v2.0` model. The UI includes prompt, style, duration, Generate, upload, preview, and download controls.
 
-## Why live generation is disabled
+## Agnes integration
 
-Hugging Face's official [Text-to-Video API mapping](https://huggingface.co/docs/inference-providers/tasks/text-to-video) lists `Wan-AI/Wan2.2-TI2V-5B` with the `fal-ai` provider and provider model ID `fal-ai/wan/v2.2-5b/text-to-video`. The documented mapping is a paid-provider route; this app does not use it, `provider="auto"`, or any other paid inference API.
+The backend implements:
 
-Hugging Face's [Inference Providers pricing page](https://huggingface.co/docs/inference-providers/pricing) states that Free accounts have **no included monthly inference credits**. The free usage limit is therefore **$0 in credits and 0 hosted video generations**. Paid plans/credits are not enabled here. The exact per-video rate for this provider is not published in the Hugging Face docs; it is not checked here because this project must not access the provider or make paid requests.
+- `POST https://apihub.agnes-ai.com/v1/videos`
+- `GET https://apihub.agnes-ai.com/agnesapi?video_id=<VIDEO_ID>`
 
-The Generate Video button and preview UI remain visible. Submitting the form only displays a no-cost limitation message; the browser sends no request. `POST /api/generate` returns HTTP 503 without making an inference request. No live inference request has been made. An HF token is not needed while generation is disabled. If generation is ever re-enabled, store `HF_TOKEN` only in server environment settings or a private server-side `.env`; never put it in browser JavaScript or HTML.
+Agnes must receive `Authorization: Bearer <AGNES_API_KEY>`. The key is read only from `AGNES_API_KEY` in server environment variables and is never included in responses or frontend assets.
+
+The UI uses a fixed documented-style configuration of 121 frames at 24 fps, approximately 5 seconds. This implementation does not promise unsupported 10-, 15-, 20-, or 30-second durations. Agnes's public catalog does not specify a longer maximum, so only the verified example duration is offered.
+
+Generation is owner/testing-only. Set all of these server variables only in the backend environment:
+
+```text
+AGNES_TESTING_MODE=true
+AGNES_OWNER_TOKEN=a-long-random-owner-secret
+AGNES_API_KEY=your-agnes-key
+```
+
+Public calls remain blocked unless the backend receives the owner header `X-Agnes-Owner-Token`. This is intentionally not an anonymous/public visitor system. Agnes public visitor permission and the personal Free-key daily duration quota must be confirmed before public use.
+
+The backend returns a `202` with `video_id` after a successful create response. The browser polls `/api/videos/<video_id>` and the server polls Agnes's `video_id` status endpoint. The server applies a prompt limit, request body limit, owner authorization, and a small owner testing request limit.
+
+No real Agnes request is sent by the test suite. The upstream fetch implementation is mocked.
 
 ## Run it on your Android phone with GitHub Codespaces
 
@@ -17,7 +34,7 @@ The Generate Video button and preview UI remain visible. Submitting the form onl
 3. In the Codespaces terminal, run `npm install`.
 4. Run `npm start`.
 5. Open the **Ports** tab, find port `3000`, and tap its forwarded address.
-6. To test the available preview feature, tap **Choose a video** and select a video stored on your phone. Live AI generation remains disabled.
+6. To test the available preview feature, tap **Choose a video** and select a video stored on your phone. Public AI generation remains disabled.
 
 Codespaces and other hosts may have usage quotas or costs beyond their free allowance. Check the current hosting terms before use.
 

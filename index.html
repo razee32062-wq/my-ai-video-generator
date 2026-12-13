@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#090b14">
-    <meta name="description" content="A mobile-friendly AI video generator powered by Hugging Face.">
+    <meta name="description" content="A mobile-friendly AI video generator with owner-controlled Agnes AI testing.">
     <title>My AI Video Generator</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,10 +74,7 @@
                 <label class="field-label" for="duration">Video duration</label>
                 <div class="select-wrap">
                   <select id="duration" name="duration">
-                    <option value="5">5 seconds</option>
-                    <option value="10" selected>10 seconds</option>
-                    <option value="15">15 seconds</option>
-                    <option value="30">30 seconds</option>
+                    <option value="5" selected>About 5 seconds (121 frames @ 24 fps)</option>
                   </select>
                   <span aria-hidden="true">⌄</span>
                 </div>
@@ -88,7 +85,7 @@
                 Generate video
                 <span class="button-arrow" aria-hidden="true">→</span>
               </button>
-              <p class="form-note">Free video inference is unavailable. Pressing Generate video will not send an API request.</p>
+              <p class="form-note">Owner/testing mode only. The button never exposes an Agnes API key.</p>
               <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -131,7 +128,7 @@
                 Download video
               </a>
             </div>
-            <p class="preview-disclaimer">AI generation is disabled to prevent paid requests. This preview also plays videos you choose from your device.</p>
+            <p class="preview-disclaimer">Public visitor generation is disabled. This preview also plays videos you choose from your device.</p>
           </div>
         </section>
       </main>
