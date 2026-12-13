@@ -63,6 +63,7 @@ test("serves the existing mobile prompt, Generate button, and preview UI", async
   assert.match(script, /\/api\/videos\//);
   assert.match(script, /"x-agnes-owner-token": ownerToken/);
   assert.equal((script.match(/addEventListener\("submit"/g) ?? []).length, 1);
+  assert.doesNotMatch(script, /localStorage|sessionStorage/);
   assert.doesNotMatch(script, /test-agnes-key|AGNES_API_KEY|Authorization/);
 });
 

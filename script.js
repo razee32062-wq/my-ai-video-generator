@@ -19,6 +19,8 @@ generatorForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const prompt = promptInput.value.trim();
   const ownerToken = ownerTokenInput.value.trim();
+  ownerTokenInput.value = "";
+
   if (!prompt) {
     setMessage("Add a prompt first.", "error");
     promptInput.focus();
@@ -29,7 +31,6 @@ generatorForm.addEventListener("submit", async (event) => {
     ownerTokenInput.focus();
     return;
   }
-  ownerTokenInput.value = "";
 
   try {
     setMessage("Checking owner/testing generation mode...", "info");
