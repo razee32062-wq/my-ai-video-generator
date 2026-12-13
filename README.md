@@ -23,6 +23,8 @@ AGNES_API_KEY=your-agnes-key
 
 Public calls remain blocked unless the backend receives the owner header `X-Agnes-Owner-Token`. This is intentionally not an anonymous/public visitor system. Agnes public visitor permission and the personal Free-key daily duration quota must be confirmed before public use.
 
+The website includes an Owner testing token password field. Enter the value of `AGNES_OWNER_TOKEN` there for owner testing. The browser keeps it only in memory for the current Generate/poll operation, clears the input after submission, and never stores it in browser storage or source files.
+
 The backend returns a `202` with `video_id` after a successful create response. The browser polls `/api/videos/<video_id>` and the server polls Agnes's `video_id` status endpoint. The server applies a prompt limit, request body limit, owner authorization, and a small owner testing request limit.
 
 No real Agnes request is sent by the test suite. The upstream fetch implementation is mocked.

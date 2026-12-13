@@ -2,6 +2,7 @@ const promptInput = document.querySelector("#prompt");
 const promptCount = document.querySelector("#prompt-count");
 const generatorForm = document.querySelector("#generator-form");
 const formMessage = document.querySelector("#form-message");
+const ownerTokenInput = document.querySelector("#agnes-owner-token");
 const videoFileInput = document.querySelector("#video-file");
 const videoPreview = document.querySelector("#video-preview");
 const emptyPreview = document.querySelector("#empty-preview");
@@ -17,17 +18,27 @@ promptInput.addEventListener("input", () => {
 generatorForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const prompt = promptInput.value.trim();
+  const ownerToken = ownerTokenInput.value.trim();
   if (!prompt) {
     setMessage("Add a prompt first.", "error");
     promptInput.focus();
     return;
   }
+  if (!ownerToken) {
+    setMessage("Enter the owner testing token.", "error");
+    ownerTokenInput.focus();
+    return;
+  }
+  ownerTokenInput.value = "";
 
   try {
     setMessage("Checking owner/testing generation mode...", "info");
     const response = await fetch("/api/generate", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "x-agnes-owner-token": ownerToken,
+      },
       body: JSON.stringify({
         prompt,
         style: new FormData(generatorForm).get("style"),
@@ -40,16 +51,20 @@ generatorForm.addEventListener("submit", async (event) => {
 
     const videoId = payload.video_id;
     setMessage("Video task created. Waiting for Agnes...", "info");
-    await pollVideo(videoId);
+    await pollVideo(videoId, ownerToken);
   } catch (error) {
     setMessage(error.message || "Could not start video generation.", "error");
   }
 });
 
-async function pollVideo(videoId) {
+async function pollVideo(videoId, ownerToken) {
   for (let attempt = 0; attempt < 40; attempt += 1) {
     await new Promise((resolve) => setTimeout(resolve, 3000));
-    const response = await fetch(`/api/videos/${encodeURIComponent(videoId)}`);
+    const response = await fetch(`/api/videos/${encodeURIComponent(videoId)}`, {
+      headers: {
+        "x-agnes-owner-token": ownerToken,
+      },
+    });
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.error || "Could not check video status.");
 

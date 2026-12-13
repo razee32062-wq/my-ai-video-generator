@@ -53,12 +53,16 @@ test("serves the existing mobile prompt, Generate button, and preview UI", async
   assert.match(page, /id="prompt"/);
   assert.match(page, /Generate video/);
   assert.match(page, /id="video-preview"/);
+  assert.match(page, /id="agnes-owner-token"/);
+  assert.match(page, /type="password"/);
   assert.match(page, /121 frames @ 24 fps/);
 
   const scriptResponse = await fetch(`${origin}/script.js`);
   const script = await scriptResponse.text();
   assert.match(script, /\/api\/generate/);
   assert.match(script, /\/api\/videos\//);
+  assert.match(script, /"x-agnes-owner-token": ownerToken/);
+  assert.equal((script.match(/addEventListener\("submit"/g) ?? []).length, 1);
   assert.doesNotMatch(script, /test-agnes-key|AGNES_API_KEY|Authorization/);
 });
 

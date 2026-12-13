@@ -291,6 +291,27 @@ select:focus-visible,
   margin-bottom: 21px;
 }
 
+.owner-token-field {
+  margin-bottom: 21px;
+}
+
+.owner-token-field input {
+  width: 100%;
+  height: 43px;
+  padding: 0 12px;
+  border: 1px solid rgba(195, 188, 226, .15);
+  border-radius: 8px;
+  outline: none;
+  background: #0c0f1a;
+  color: #e4e1ee;
+  font-size: 12px;
+}
+
+.owner-token-field input:focus-visible {
+  border-color: #9b7bec;
+  box-shadow: 0 0 0 3px rgba(155, 123, 236, .13);
+}
+
 .select-wrap {
   position: relative;
 }
